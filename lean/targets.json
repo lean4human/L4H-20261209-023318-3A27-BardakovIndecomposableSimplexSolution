@@ -24,6 +24,30 @@
           "value": "本题检验五个例子能否通过直积生成所有简单解。这个三元实例的坐标选择跨过了每一个可能的切分。"
         }
       },
+      "review": {
+        "boundary_cases": "The arity may be one. Each exception applies at its arity. The ternary witness has two positive cuts.",
+        "correspondence": {
+          "conclusion": "There exists such a map with no positive block decomposition that differs from each of the five maps at the matching arity.",
+          "correspondence": "Edge and edgeAt implement MIₙ. IsSolution compares both lifted compositions. IsCoordinateMap implements the selector. IsIndecomposable and IsListed express the two exclusions.",
+          "definitions": "§3.1 defines the multi-index matrix. §4.1 defines the 0-amalgam. §4.2 gives Definitions 4.11 and 4.14 and Example 4.12.",
+          "hypotheses": "Choose a set X and a positive arity n. The map on Xⁿ copies coordinates and solves the n-simplex equation.",
+          "reviewer": "site-review-eHq2jZNIZYCtvx7rzMSsX_DCKr6HSxxR5Tf71T1Q3iY",
+          "scope": "All of Question 4.15(1) in the fixed preprint. Question 4.15(2) asks for the dimensions admitting a fixed-point-free permutation solution.",
+          "source_statement": "arXiv:2206.08906v1, §4.2, p. 20, Question 4.15(1). https://arxiv.org/html/2206.08906v1#S4.Thmtheorem15.p1.1"
+        },
+        "dependencies": "The frozen Lean file uses Mathlib.Data.Fin.SuccPred. The affirmative written witness follows from Proposition 10.12 of the same preprint.",
+        "domains": "A small type for X, positive natural arity, Fin n tuples, and all edge configurations.",
+        "evidence": {
+          "audit_sha256": "037c3e740a49663b5cc502ce676b964dff27bbd95df00cd9fbc7ac986cd18880",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ceea4356f47c2311b6896608a0050771dcde816662fa3e7f5a92d6d9fa091f0f"
+        },
+        "nonvacuity": "The two Boolean values distinguish the selected inputs across both cuts and the outputs of the witness and the ternary exception.",
+        "preparer": "site-publication-4da72b02ea5a4c038570a1d4bc462253d282f438",
+        "reviewer": "site-review-eHq2jZNIZYCtvx7rzMSsX_DCKr6HSxxR5Tf71T1Q3iY",
+        "source_sha256": "36aa5ec2e3adba2e5f992f5bc40082c72d4b4dbd54e40cf4c56c57e99c1c6b5f",
+        "target_digest": "675c034ecc47f6ca230282e074365aaab9c58e69667c625294f24abc2f28f2de"
+      },
       "source": {
         "authors": [
           "V. Bardakov",
@@ -39,7 +63,7 @@
         "revision": "4da72b02ea5a4c038570a1d4bc462253d282f438",
         "sha256": "36aa5ec2e3adba2e5f992f5bc40082c72d4b4dbd54e40cf4c56c57e99c1c6b5f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "675c034ecc47f6ca230282e074365aaab9c58e69667c625294f24abc2f28f2de"
     }
   }
