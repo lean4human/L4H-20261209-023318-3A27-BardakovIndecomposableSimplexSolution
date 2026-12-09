@@ -9,5 +9,38 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-023318-3A27-BardakovIndecomposableSimplexSolution",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a set $X$, a positive integer $n$, and an indecomposable simple set-theoretic solution $R:X^n\\to X^n$ of the $n$-simplex equation distinct from each of the five maps of the corresponding arity in Example 4.12? The excluded maps are the unary identity, the three binary maps $(x,y)\\mapsto(y,x),(x,x),(y,y)$, and the ternary map $(x,y,z)\\mapsto(y,y,y)$.",
+          "title": "Bardakov et al., Question 4.15(1) on indecomposable simple solutions of the n-simplex equation",
+          "value": "The question tests whether the five examples generate all simple solutions by direct products. The ternary witness shows that coordinate selection can cross every possible cut in a single solution."
+        },
+        "zh": {
+          "statement": "是否存在集合 $X$、正整数 $n$ 和 $n$-单纯形方程的不可分解简单集合论解 $R:X^n\\to X^n$，使它与例 4.12 中同元数的每个映射都不同？所列的五个映射为一元恒等映射、三个二元映射 $(x,y)\\mapsto(y,x),(x,x),(y,y)$，以及三元映射 $(x,y,z)\\mapsto(y,y,y)$。",
+          "title": "Bardakov 等人的问题 4.15(1) 关于 n-单纯形方程的不可分解简单解",
+          "value": "本题检验五个例子能否通过直积生成所有简单解。这个三元实例的坐标选择跨过了每一个可能的切分。"
+        }
+      },
+      "source": {
+        "authors": [
+          "V. Bardakov",
+          "B. Chuzinov",
+          "I. Emel’yanenkov",
+          "M. Ivanov",
+          "T. Kozlovskaya",
+          "V. Leshkov"
+        ],
+        "locator": "arXiv:2206.08906v1, Section 4.2, p. 20, Question 4.15(1). Witness from Section 10.2, p. 48, Proposition 10.12.",
+        "path": "README.md",
+        "prior_credit": "Bardakov, Chuzinov, Emel’yanenkov, Ivanov, Kozlovskaya and Leshkov list the first family of tetrahedron-equation solutions in Proposition 10.12. Its specialization α = 1, β = 0 on a two-element abelian group gives R(a,b,c) = (a,a,b). The second and third outputs depend on an input across the first and second cuts, respectively. This supplies the affirmative answer to Question 4.15(1).",
+        "revision": "4da72b02ea5a4c038570a1d4bc462253d282f438",
+        "sha256": "36aa5ec2e3adba2e5f992f5bc40082c72d4b4dbd54e40cf4c56c57e99c1c6b5f"
+      },
+      "state": "preparing",
+      "target_digest": "675c034ecc47f6ca230282e074365aaab9c58e69667c625294f24abc2f28f2de"
+    }
+  }
 }
