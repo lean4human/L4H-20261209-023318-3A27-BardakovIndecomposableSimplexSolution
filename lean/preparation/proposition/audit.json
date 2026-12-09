@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The arity is positive and the exclusions are checked at matching arities.",
+      "clause": "existence",
+      "conclusion": "One map satisfying the four subsequent conditions answers the question.",
+      "definitions": "Tuples are functions on Fin n.",
+      "dependencies": "The frozen definitions implement §3.1 and §4.2 of arXiv:2206.08906v1.",
+      "hypotheses": "The natural arity is positive.",
+      "nonvacuity": "The constructive witness is (a,b,c) ↦ (a,a,b) on Bool.",
+      "quantifiers": "Existential over the carrier, positive arity and map on the full Cartesian power.",
+      "scope_and_credit": "V. Bardakov, B. Chuzinov, I. Emel’yanenkov, M. Ivanov, T. Kozlovskaya, V. Leshkov posed Question 4.15(1) in arXiv:2206.08906v1 (17 June 2022). Their Proposition 10.12 gives the witness by specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The arity is positive and the exclusions are checked at matching arities.",
+      "clause": "simplex-equation",
+      "conclusion": "The forward and reverse compositions coincide.",
+      "definitions": "Lexicographic edge numbering and increasing other endpoint within each row give the recurrence for MIₙ in §3.1. The arity-three rows are 123, 145, 246 and 356.",
+      "dependencies": "The frozen definitions implement §3.1 and §4.2 of arXiv:2206.08906v1.",
+      "hypotheses": "Each lift uses the same map and fixes all edges outside its vertex.",
+      "nonvacuity": "The constructive witness is (a,b,c) ↦ (a,a,b) on Bool.",
+      "quantifiers": "The lifts agree on every edge configuration.",
+      "scope_and_credit": "V. Bardakov, B. Chuzinov, I. Emel’yanenkov, M. Ivanov, T. Kozlovskaya, V. Leshkov posed Question 4.15(1) in arXiv:2206.08906v1 (17 June 2022). Their Proposition 10.12 gives the witness by specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The arity is positive and the exclusions are checked at matching arities.",
+      "clause": "simple-map",
+      "conclusion": "The map is a coordinate selection on the entire Cartesian power.",
+      "definitions": "IsCoordinateMap equates the output at an index to the selected input.",
+      "dependencies": "The frozen definitions implement §3.1 and §4.2 of arXiv:2206.08906v1.",
+      "hypotheses": "Definition 4.11 permits repeated coordinate selections.",
+      "nonvacuity": "The constructive witness is (a,b,c) ↦ (a,a,b) on Bool.",
+      "quantifiers": "A single selector works at every tuple and output index.",
+      "scope_and_credit": "V. Bardakov, B. Chuzinov, I. Emel’yanenkov, M. Ivanov, T. Kozlovskaya, V. Leshkov posed Question 4.15(1) in arXiv:2206.08906v1 (17 June 2022). Their Proposition 10.12 gives the witness by specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The arity is positive and the exclusions are checked at matching arities.",
+      "clause": "indecomposable",
+      "conclusion": "The candidate differs from all such block products.",
+      "definitions": "Definition 4.14 uses the block product from §4.1, the 0-amalgam. Fin.addCases joins the two output blocks.",
+      "dependencies": "The frozen definitions implement §3.1 and §4.2 of arXiv:2206.08906v1.",
+      "hypotheses": "Both factors solve their own simplex equation and act on consecutive blocks.",
+      "nonvacuity": "The constructive witness is (a,b,c) ↦ (a,a,b) on Bool.",
+      "quantifiers": "No positive cut and pair of maps on the same X give the stated equality.",
+      "scope_and_credit": "V. Bardakov, B. Chuzinov, I. Emel’yanenkov, M. Ivanov, T. Kozlovskaya, V. Leshkov posed Question 4.15(1) in arXiv:2206.08906v1 (17 June 2022). Their Proposition 10.12 gives the witness by specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The arity is positive and the exclusions are checked at matching arities.",
+      "clause": "five-exceptions",
+      "conclusion": "The exclusions agree with Example 4.12.",
+      "definitions": "IsListed uses id, Fin.rev, the two binary constant selectors, and the ternary middle selector.",
+      "dependencies": "The frozen definitions implement §3.1 and §4.2 of arXiv:2206.08906v1.",
+      "hypotheses": "Fin is zero-based, so constant index 1 at arity three copies the second input.",
+      "nonvacuity": "The constructive witness is (a,b,c) ↦ (a,a,b) on Bool.",
+      "quantifiers": "Every listed map at the arity of R is excluded extensionally.",
+      "scope_and_credit": "V. Bardakov, B. Chuzinov, I. Emel’yanenkov, M. Ivanov, T. Kozlovskaya, V. Leshkov posed Question 4.15(1) in arXiv:2206.08906v1 (17 June 2022). Their Proposition 10.12 gives the witness by specialization.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ceea4356f47c2311b6896608a0050771dcde816662fa3e7f5a92d6d9fa091f0f",
+  "repository": "lean4human/L4H-20261209-023318-3A27-BardakovIndecomposableSimplexSolution",
+  "reviewer_operation": "site-review-eHq2jZNIZYCtvx7rzMSsX_DCKr6HSxxR5Tf71T1Q3iY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The bilingual publication and frozen Lean file cover all of Question 4.15(1) in the fixed preprint. Removing the first vertex gives the recurrence for MIₙ. The coordinate selectors, factors and exceptions agree with Definitions 4.6, 4.11 and 4.14 and Example 4.12. The first family in Proposition 10.12 at α = 1 and β = 0 on a two-element abelian group gives (a,b,c) ↦ (a,a,b). Both tetrahedron compositions send (a,b,c,d,e,f) to (a,a,b,a,b,d). The second output depends on the first input across the first cut, and the third output depends on the second input across the second cut. The first output distinguishes the witness from (b,b,b). The registration credits all six authors. The solution has been independently compiled against the frozen target.",
+  "source_digest": "36aa5ec2e3adba2e5f992f5bc40082c72d4b4dbd54e40cf4c56c57e99c1c6b5f",
+  "target_id": "proposition"
+}

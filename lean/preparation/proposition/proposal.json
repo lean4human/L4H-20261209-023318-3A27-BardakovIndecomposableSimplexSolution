@@ -1,0 +1,104 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a set $X$, a positive integer $n$, and an indecomposable simple set-theoretic solution $R:X^n\\to X^n$ of the $n$-simplex equation distinct from each of the five maps of the corresponding arity in Example 4.12?",
+      "id": "existence",
+      "lean_fragment": "∃ (X : Type) (n : Nat) (R : (Fin n → X) → Fin n → X),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The equation is $R_1\\cdots R_{n+1}=R_{n+1}\\cdots R_1$",
+      "id": "simplex-equation",
+      "lean_fragment": "BardakovSimplex.IsSolution R",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A simple map has the form $R(x_1,\\ldots,x_n)=(x_{s(1)},\\ldots,x_{s(n)})$ for a function $s:\\{1,\\ldots,n\\}\\to\\{1,\\ldots,n\\}$ that may repeat coordinates",
+      "id": "simple-map",
+      "lean_fragment": "(∃ s : Fin n → Fin n, BardakovSimplex.IsCoordinateMap rfl R s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Indecomposability excludes a direct product $R=A\\times B$ at any cut $n=a+b$ with $a,b>0$, where $A:X^a\\to X^a$ and $B:X^b\\to X^b$ are solutions of their respective simplex equations and act separately on the initial and final blocks.",
+      "id": "indecomposable",
+      "lean_fragment": "BardakovSimplex.IsIndecomposable R",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The excluded maps are the unary identity, the three binary maps $(x,y)\\mapsto(y,x),(x,x),(y,y)$, and the ternary map $(x,y,z)\\mapsto(y,y,y)$.",
+      "id": "five-exceptions",
+      "lean_fragment": "¬ BardakovSimplex.IsListed R",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-4da72b02ea5a4c038570a1d4bc462253d282f438",
+  "reading": {
+    "en": {
+      "contribution": "The ternary map (a,b,c) ↦ (a,a,b) crosses both positive cuts and differs from the listed ternary map on a two-element carrier.",
+      "credit": "V. Bardakov, B. Chuzinov, I. Emel’yanenkov, M. Ivanov, T. Kozlovskaya, V. Leshkov posed Question 4.15(1) in arXiv:2206.08906v1 (17 June 2022). Their Proposition 10.12 gives the witness by specialization.",
+      "motivation": "The five examples generate simple solutions by direct products. The authors ask whether an indecomposable simple solution exists outside that list.",
+      "statement": "Does there exist a set $X$, a positive integer $n$, and an indecomposable simple set-theoretic solution $R:X^n\\to X^n$ of the $n$-simplex equation distinct from each of the five maps of the corresponding arity in Example 4.12? The excluded maps are the unary identity, the three binary maps $(x,y)\\mapsto(y,x),(x,x),(y,y)$, and the ternary map $(x,y,z)\\mapsto(y,y,y)$.",
+      "title": "Bardakov et al., Question 4.15(1) on indecomposable simple solutions of the n-simplex equation"
+    },
+    "zh": {
+      "contribution": "二元素集上的三元映射 (a,b,c) ↦ (a,a,b) 的坐标依赖跨过两种正元数切分，且与例 4.12 的三元映射不同。",
+      "credit": "V. Bardakov、B. Chuzinov、I. Emel’yanenkov、M. Ivanov、T. Kozlovskaya 和 V. Leshkov 于 2022 年 6 月 17 日在 arXiv v1 提出第 4.15(1) 问。同版命题 10.12 的第一族取 α=1、β=0 给出所用的三元解。",
+      "motivation": "原文用五个简单映射经直积构造简单解，并询问是否还存在其他不可分解简单解。",
+      "statement": "是否存在集合 $X$、正整数 $n$ 和 $n$-单纯形方程的不可分解简单集合论解 $R:X^n\\to X^n$，使它与例 4.12 中同元数的每个映射都不同？所列的五个映射为一元恒等映射、三个二元映射 $(x,y)\\mapsto(y,x),(x,x),(y,y)$，以及三元映射 $(x,y,z)\\mapsto(y,y,y)$。",
+      "title": "Bardakov 等人的问题 4.15(1) 关于 n-单纯形方程的不可分解简单解"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-023318-3A27-BardakovIndecomposableSimplexSolution",
+  "review_scope": {
+    "boundary_cases": "The arity may be one. Each exception applies at its arity. The ternary witness has two positive cuts.",
+    "correspondence": {
+      "conclusion": "There exists such a map with no positive block decomposition that differs from each of the five maps at the matching arity.",
+      "correspondence": "Edge and edgeAt implement MIₙ. IsSolution compares both lifted compositions. IsCoordinateMap implements the selector. IsIndecomposable and IsListed express the two exclusions.",
+      "definitions": "§3.1 defines the multi-index matrix. §4.1 defines the 0-amalgam. §4.2 gives Definitions 4.11 and 4.14 and Example 4.12.",
+      "hypotheses": "Choose a set X and a positive arity n. The map on Xⁿ copies coordinates and solves the n-simplex equation.",
+      "reviewer": "site-review-eHq2jZNIZYCtvx7rzMSsX_DCKr6HSxxR5Tf71T1Q3iY",
+      "scope": "All of Question 4.15(1) in the fixed preprint. Question 4.15(2) asks for the dimensions admitting a fixed-point-free permutation solution.",
+      "source_statement": "arXiv:2206.08906v1, §4.2, p. 20, Question 4.15(1). https://arxiv.org/html/2206.08906v1#S4.Thmtheorem15.p1.1"
+    },
+    "dependencies": "The frozen Lean file uses Mathlib.Data.Fin.SuccPred. The affirmative written witness follows from Proposition 10.12 of the same preprint.",
+    "domains": "A small type for X, positive natural arity, Fin n tuples, and all edge configurations.",
+    "nonvacuity": "The two Boolean values distinguish the selected inputs across both cuts and the outputs of the witness and the ternary exception.",
+    "preparer": "site-publication-4da72b02ea5a4c038570a1d4bc462253d282f438",
+    "reviewer": "site-review-eHq2jZNIZYCtvx7rzMSsX_DCKr6HSxxR5Tf71T1Q3iY",
+    "source_sha256": "36aa5ec2e3adba2e5f992f5bc40082c72d4b4dbd54e40cf4c56c57e99c1c6b5f",
+    "target_digest": "675c034ecc47f6ca230282e074365aaab9c58e69667c625294f24abc2f28f2de"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "V. Bardakov",
+      "B. Chuzinov",
+      "I. Emel’yanenkov",
+      "M. Ivanov",
+      "T. Kozlovskaya",
+      "V. Leshkov"
+    ],
+    "locator": "arXiv:2206.08906v1, Section 4.2, p. 20, Question 4.15(1). Witness from Section 10.2, p. 48, Proposition 10.12.",
+    "path": "README.md",
+    "prior_credit": "Bardakov, Chuzinov, Emel’yanenkov, Ivanov, Kozlovskaya and Leshkov list the first family of tetrahedron-equation solutions in Proposition 10.12. Its specialization α = 1, β = 0 on a two-element abelian group gives R(a,b,c) = (a,a,b). The second and third outputs depend on an input across the first and second cuts, respectively. This supplies the affirmative answer to Question 4.15(1).",
+    "revision": "4da72b02ea5a4c038570a1d4bc462253d282f438",
+    "sha256": "36aa5ec2e3adba2e5f992f5bc40082c72d4b4dbd54e40cf4c56c57e99c1c6b5f"
+  },
+  "source_digest": "36aa5ec2e3adba2e5f992f5bc40082c72d4b4dbd54e40cf4c56c57e99c1c6b5f",
+  "sources": {
+    "README.md": {
+      "sha256": "36aa5ec2e3adba2e5f992f5bc40082c72d4b4dbd54e40cf4c56c57e99c1c6b5f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fin.SuccPred\n\n/-- The coordinates of the simplex equation are the edges on `n + 1` vertices. -/\ndef BardakovSimplex.Edge (n : Nat) :=\n  { edge : Fin (n + 1) × Fin (n + 1) // edge.1 < edge.2 }\n\n/-- At vertex `v`, the other endpoints occur in increasing order. -/\ndef BardakovSimplex.edgeAt {n : Nat} (v : Fin (n + 1)) (slot : Fin n) :\n    BardakovSimplex.Edge n :=\n  if h : slot.castSucc < v then\n    ⟨(slot.castSucc, v), h⟩\n  else\n    ⟨(v, slot.succ), by\n      have hv : v.val ≤ slot.val := Nat.le_of_not_gt h\n      exact Nat.lt_succ_of_le hv⟩\n\n/-- Apply `R` to the row at vertex `v`, leaving all other coordinates alone. -/\ndef BardakovSimplex.lift {X : Type} {n : Nat}\n    (R : (Fin n → X) → Fin n → X) (v : Fin (n + 1))\n    (x : BardakovSimplex.Edge n → X) (e : BardakovSimplex.Edge n) : X :=\n  match (List.finRange n).find? (fun i => decide ((BardakovSimplex.edgeAt v i).val = e.val)) with\n  | none => x e\n  | some i => R (fun j => x (BardakovSimplex.edgeAt v j)) i\n\n/-- Compose the lifted maps in the two orders of the simplex equation. -/\ndef BardakovSimplex.IsSolution {X : Type} {n : Nat}\n    (R : (Fin n → X) → Fin n → X) : Prop :=\n  ∀ x : BardakovSimplex.Edge n → X,\n    (List.finRange (n + 1)).foldr (BardakovSimplex.lift R) x =\n      (List.finRange (n + 1)).reverse.foldr (BardakovSimplex.lift R) x\n\n/-- A direct product acts on the initial and final blocks separately. -/\ndef BardakovSimplex.blockProduct {X : Type} {a b : Nat}\n    (A : (Fin a → X) → Fin a → X) (B : (Fin b → X) → Fin b → X)\n    (x : Fin (a + b) → X) : Fin (a + b) → X :=\n  Fin.addCases (A (x ∘ Fin.castAdd b)) (B (x ∘ Fin.natAdd a))\n\ndef BardakovSimplex.IsIndecomposable {X : Type} {n : Nat}\n    (R : (Fin n → X) → Fin n → X) : Prop :=\n  ¬ ∃ (a b : Nat) (h : a + b = n)\n      (A : (Fin a → X) → Fin a → X) (B : (Fin b → X) → Fin b → X),\n    0 < a ∧ 0 < b ∧ BardakovSimplex.IsSolution A ∧ BardakovSimplex.IsSolution B ∧\n      ∀ x i, R x (Fin.cast h i) = BardakovSimplex.blockProduct A B (x ∘ Fin.cast h) i\n\n/-- Compare with the coordinate map specified in arity `m`. -/\ndef BardakovSimplex.IsCoordinateMap {X : Type} {m n : Nat} (h : m = n)\n    (R : (Fin n → X) → Fin n → X) (s : Fin m → Fin m) : Prop :=\n  ∀ (x : Fin n → X) (i : Fin m), R x (Fin.cast h i) = x (Fin.cast h (s i))\n\n/-- The five maps in arXiv:2206.08906v1, Example 4.12. -/\ndef BardakovSimplex.IsListed {X : Type} {n : Nat}\n    (R : (Fin n → X) → Fin n → X) : Prop :=\n  (∃ h : 1 = n, BardakovSimplex.IsCoordinateMap h R id) ∨\n  (∃ h : 2 = n, BardakovSimplex.IsCoordinateMap h R Fin.rev ∨\n    BardakovSimplex.IsCoordinateMap h R (fun _ => 0) ∨\n    BardakovSimplex.IsCoordinateMap h R (fun _ => 1)) ∨\n  (∃ h : 3 = n, BardakovSimplex.IsCoordinateMap h R (fun _ => 1))\n\n/-- Bardakov et al., arXiv:2206.08906v1, Question 4.15(1). -/\ndef wishpool_target_prop : Prop :=\n  ∃ (X : Type) (n : Nat) (R : (Fin n → X) → Fin n → X),\n    0 < n ∧ BardakovSimplex.IsSolution R ∧\n    (∃ s : Fin n → Fin n, BardakovSimplex.IsCoordinateMap rfl R s) ∧\n    BardakovSimplex.IsIndecomposable R ∧ ¬ BardakovSimplex.IsListed R\n",
+    "state": "preparing",
+    "target_digest": "675c034ecc47f6ca230282e074365aaab9c58e69667c625294f24abc2f28f2de"
+  },
+  "target_id": "proposition"
+}
